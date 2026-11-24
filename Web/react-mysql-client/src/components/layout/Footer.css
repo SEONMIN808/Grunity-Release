@@ -1,0 +1,29 @@
+.footer {
+  padding: 32px 20px;
+  text-align: left;
+  font-size: 13px;
+  color: #000000;
+  background-color: #A2A697;
+  line-height: 1.6;
+}
+.footer > div {
+  margin-bottom: 8px;
+}
+.footer-links {
+  font-weight: 600;
+}
+.footer-slogan {
+  font-weight: 500;
+}
+.footer-copy {
+  margin-top: 16px;
+  font-size: 12px;
+}
+.footer-policy {
+  font-size: 12px;
+}
+.footer-info,
+.footer-business {
+  font-size: 11px;
+  opacity: 0.9;
+}

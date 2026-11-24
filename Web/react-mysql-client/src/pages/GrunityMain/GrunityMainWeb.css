@@ -1,0 +1,268 @@
+/* 전체 페이지 */
+.grunity-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #EEFEF3;
+}
+
+/* 메인 콘텐츠 영역 */
+.grunity-content {
+  flex: 1;
+  max-width: 1200px; 
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* 카드 리스트 레이아웃 */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 24px;
+  background-color: #EEFEF3;
+}
+
+/* 3줄 고정 라인 */
+.carbon-wrapper,
+.info-row {
+  display: flex;
+  align-items: center;
+  white-space: nowrap; 
+  border: none !important;
+}
+
+/* 라벨 */
+.carbon-text,
+.info-label {
+  width: 150px;         
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* 값 */
+.info-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+}
+
+/* 탄소 아이콘 */
+.carbon-icons {
+  display: flex;
+  gap: 4px;
+  margin-left: 10px;
+}
+
+.carbon-icon {
+  width: 35px;
+  height: 35px;
+}
+
+/* 걸음 */
+.step-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  justify-content: center;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 3px 14px;
+  background-color: #6B8E23;
+  border-radius: 25px;
+  color: #000000;
+}
+
+.current-step {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.total-step {
+  font-size: 22px;
+  margin-left: 2px;
+}
+
+.step-unit {
+  font-size: 20px;
+  color: #000000;
+}
+
+/* 리워드 */
+.reward-badge {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 3px 30px;
+  background-color: #808000;
+  border-radius: 25px;
+  color: #000000; 
+}
+
+.reward-value {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.reward-unit {
+  font-size: 20px;
+  color: #000000;
+}
+
+.reward-wrapper {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.reward-history {
+  margin-top: 6px;
+  font-size: 20px;
+  color: #000000;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: right;
+}
+
+.reward-action-wrapper {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.reward-action {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 8px;
+  border-radius: 24px;
+  font-size: clamp(16px, 2vw, 26px);
+  font-weight: bold;
+  color: #30523A;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.reward-action.verify {
+  background-color: #71622E;
+  color: #EEFEF3;
+}
+
+.reward-action.donate {
+  background-color: #A2A697;
+}
+
+.reward-action.refund {
+  background-color: #9CA66D;
+}
+
+/* ===== 즐겨찾기 ===== */
+.favorite-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.favorite-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #000000;
+  border-radius: 8px;
+  height: 80px;
+  background-color: #ffffff;
+}
+
+.favorite-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.favorite-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.favorite-address,
+.favorite-hours {
+  font-size: 14px;
+  color: #000000;
+}
+
+.favorite-image img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.notice-search-area {
+  background-color: #EEFEF3;
+}
+
+/* 팝업 중앙 */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  z-index: 9999;           
+}
+.popup-overlay .popup-container {
+  position: static;   /* absolute 제거 */
+}
+
+/* ===== 새로고침 ===== */
+
+.pull-refresh-indicator {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #30523A;
+  background-color: #EEFEF3;
+  transition: margin-top 0.1s ease;
+}
+
+.pull-refresh-indicator:not(:empty) {
+  margin-top: 0;
+}
+
+@keyframes fadeInCenter {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 1024px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+}

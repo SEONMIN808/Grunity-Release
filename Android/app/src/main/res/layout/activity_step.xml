@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 헤더 -->
+    <com.example.grunitystep.UI.components.HeaderMobile
+        android:id="@+id/headerMobile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 스크롤 영역 -->
+    <ScrollView
+        android:id="@+id/scrollContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/headerMobile"
+        app:layout_constraintBottom_toTopOf="@id/navigationBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#EEFEF3">
+
+            <!-- 컨텐츠 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- 상단 타이틀 + 버튼 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/txtStepTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="만보기"
+                        android:textColor="#30523A"
+                        android:textSize="40sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- 오늘의 걸음 요약 -->
+                <TextView
+                    android:id="@+id/txtTodaySummary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:text="님의 오늘 걸음 요약"
+                    android:textColor="#000000"
+                    android:textSize="25sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal">
+                    <!-- 초록 박스 -->
+                    <LinearLayout
+                        android:layout_width="234dp"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_step_summary"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:id="@+id/txtStepCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="#000000"
+                            android:textSize="35sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="/"
+                            android:textColor="#000000"
+                            android:textSize="30sp" />
+                        <TextView
+                            android:id="@+id/txtGoalSteps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="8000"
+                            android:textColor="#000000"
+                            android:textSize="30sp" />
+                    </LinearLayout>
+                    <!-- 걸음 -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_gravity="bottom"
+                        android:text="걸음"
+                        android:textColor="#000000"
+                        android:textSize="25sp" />
+                </LinearLayout>
+
+                <!-- 프로그레스 영역 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:orientation="vertical">
+                    <!-- 프로그레스 바 -->
+                    <ProgressBar
+                        android:id="@+id/progressStep"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="18dp"
+                        android:max="100"
+                        android:progress="31"
+                        android:progressDrawable="@drawable/bg_step_progress" />
+                    <!-- 목표 달성 + 목표 설정 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- 왼쪽 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtGoalSetting"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="목표 설정"
+                                android:textColor="#30523A"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_goal_underline"
+                                android:paddingBottom="2dp"
+                                android:clickable="true"
+                                android:focusable="true" />
+
+                            <TextView
+                                android:id="@+id/txtBodyInfoSetting"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="신체 정보"
+                                android:textColor="#30523A"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_goal_underline"
+                                android:paddingBottom="2dp"
+                                android:clickable="true"
+                                android:focusable="true" />
+                        </LinearLayout>
+
+                        <!-- 빈 공간 -->
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <!-- 오른쪽 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <TextView
+                                android:id="@+id/txtGoalPercent"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="일일 목표 0% 달성 !"
+                                android:textColor="#30523A"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/txtExpectedPoint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="적립 예상 포인트 0P"
+                                android:textColor="#6B8E23"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- 활동 정보 영역 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="40dp"
+                    android:gravity="center"
+                    android:orientation="vertical">
+                    <!-- 표 영역 -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <!-- 탄소 절감량 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            <!-- 왼쪽 컬럼 -->
+                            <TextView
+                                android:layout_width="140dp"
+                                android:layout_height="wrap_content"
+                                android:text="탄소 절감량"
+                                android:textColor="#000000"
+                                android:textSize="20sp"
+                                android:gravity="start" />
+                            <!-- 오른쪽 컬럼 -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="start|center_vertical">
+                                <!-- <TextView
+                                    android:id="@+id/txtCarbon"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="0kg"
+                                    android:textColor="#000000"
+                                    android:textSize="20sp" /> -->
+                                <ImageView
+                                    android:id="@+id/icon1"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:src="@drawable/ic_psychiatry_grey" />
+                                <ImageView
+                                    android:id="@+id/icon2"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/ic_psychiatry_grey" />
+                                <ImageView
+                                    android:id="@+id/icon3"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/ic_psychiatry_grey" />
+                                <ImageView
+                                    android:id="@+id/icon4"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/ic_psychiatry_grey" />
+                                <ImageView
+                                    android:id="@+id/icon5"
+                                    android:layout_width="30dp"
+                                    android:layout_height="30dp"
+                                    android:layout_marginStart="4dp"
+                                    android:src="@drawable/ic_psychiatry_grey" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 소모 칼로리 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            <!-- 왼쪽 컬럼 -->
+                            <TextView
+                                android:layout_width="140dp"
+                                android:layout_height="wrap_content"
+                                android:text="소모 칼로리"
+                                android:textColor="#000000"
+                                android:textSize="20sp"
+                                android:gravity="start" />
+                            <!-- 오른쪽 컬럼 -->
+                            <TextView
+                                android:id="@+id/txtCalories"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0Kcal"
+                                android:textColor="#000000"
+                                android:textSize="20sp"
+                                android:gravity="start" />
+                        </LinearLayout>
+
+                        <!-- 이동 거리 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+                            <!-- 왼쪽 컬럼 -->
+                            <TextView
+                                android:layout_width="140dp"
+                                android:layout_height="wrap_content"
+                                android:text="이동 거리"
+                                android:textColor="#000000"
+                                android:textSize="20sp"
+                                android:gravity="start" />
+                            <!-- 오른쪽 컬럼 -->
+                            <TextView
+                                android:id="@+id/txtDistance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0km"
+                                android:textColor="#000000"
+                                android:textSize="20sp"
+                                android:gravity="start" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- 통계 영역 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="50dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:text="통계"
+                        android:textColor="#30523A"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="363dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="20dp"
+                        android:background="@drawable/bg_statistics_card"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="주간 통계"
+                            android:textColor="#30523A"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtWeeklyDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="이번 주 총 0 걸음 걸었습니다."
+                            android:textColor="#30523A"
+                            android:textSize="15sp" />
+
+                        <FrameLayout
+                            android:layout_width="327dp"
+                            android:layout_height="218dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="16dp">
+
+                            <com.github.mikephil.charting.charts.LineChart
+                                android:id="@+id/lineChartWeekly"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@android:color/transparent" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="363dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_gravity="center_horizontal"
+                        android:background="@drawable/bg_statistics_card"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="월간 통계"
+                            android:textColor="#30523A"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtMonthlyDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="이번 달 달성률을 계산 중입니다..."
+                            android:textColor="#30523A"
+                            android:textSize="15sp" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvMonthlyCalendar"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:overScrollMode="never" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- 푸터 -->
+            <com.example.grunitystep.UI.components.FooterMobile
+                android:id="@+id/footerMobile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- 네비게이션 -->
+    <com.example.grunitystep.UI.components.NavigationBarMobile
+        android:id="@+id/navigationBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,67 @@
+.notification-page {
+  padding: 24px;
+  background-color: #f5f7f6;
+  min-height: 100vh;
+}
+
+.notification-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notification-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px 14px 28px; /* 점 위치 고려 */
+  position: relative;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 1px solid #e0e0e0;
+}
+
+.notification-card:hover {
+  transform: translateY(-2px);
+}
+
+.notification-card.read {
+  opacity: 0.6;
+}
+
+.notification-card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.notification-card-title {
+  font-weight: 600;
+  color: #30523A;
+}
+
+.notification-card-time {
+  font-size: 12px;
+  color: #888;
+}
+
+.notification-card-message {
+  font-size: 14px;
+  color: #333;
+}
+
+/* 왼쪽 점 */
+.notification-dot {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  width: 8px;
+  height: 8px;
+  background-color: #30523A;
+  border-radius: 50%;
+}
+
+.notification-empty {
+  text-align: center;
+  color: #999;
+  margin-top: 40px;
+}

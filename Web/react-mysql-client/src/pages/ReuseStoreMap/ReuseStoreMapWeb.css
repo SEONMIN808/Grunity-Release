@@ -1,0 +1,190 @@
+.reuse-map-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 전체 콘텐츠 영역 */
+.reuse-map-content {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 120px);
+  position: relative;
+}
+ 
+/* 좌측 카드 영역 */
+.reuse-left {
+  width: 400px;
+  background-color: #A2A697;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  overflow: hidden;
+  min-height: 800px; /* 기존 오타(800) 수정 */
+}
+
+/* 검색 + 드롭다운 고정 */
+.left-fixed {
+  flex-shrink: 0;
+}
+
+/* 카드 리스트 */
+.reuse-store-card-list {
+  flex: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-right: 16px; 
+}
+
+/* 스크롤 디자인 */
+.reuse-store-card-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.reuse-store-card-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.reuse-store-card-list::-webkit-scrollbar-thumb {
+  background: #6f7467;
+  border-radius: 10px;
+}
+
+.reuse-store-card-list::-webkit-scrollbar-thumb:hover {
+  background: #4f5348;
+}
+
+/* 우측 지도 */
+.reuse-right {
+  flex: 1;
+  min-height: 500px;
+  background-color: #F5F5F5;
+}
+
+/* 드롭다운 가로 정렬 */
+.dropdown-row {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 12px 12px;
+}
+
+/* 드롭다운 공통 스타일 */
+.dropdown {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+
+/* ==========================================================================
+   재사용 지도 모바일 (바텀 시트 스타일 적용)
+   - transform(translateY)은 JS(ReuseStoreMapWeb.jsx)에서 인라인 스타일로
+     제어합니다. 여기서는 시트의 기본 크기/모양만 정의하고,
+     transform에는 !important를 사용하지 않습니다. (인라인 스타일이 우선 적용되도록)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .reuse-map-content {
+    flex-direction: column !important;
+    height: calc(100vh - 60px) !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  
+  .reuse-right {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 1;
+  }
+  
+  .reuse-left {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    /* 기존 55vh -> 90vh로 확장해서 위로 끝까지 올릴 공간 확보.
+       max-height로 부모(.reuse-map-content) 영역을 벗어나지 않도록 보정 */
+    height: 90vh !important;
+    max-height: calc(100% - 8px) !important;
+    min-height: auto !important;
+    background-color: #EEFEF3 !important; 
+    border-top-left-radius: 20px !important;
+    border-top-right-radius: 20px !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15) !important;
+    padding: 4px 16px 24px 16px !important;
+    box-sizing: border-box !important;
+    z-index: 10;
+    display: flex !important;
+    flex-direction: column !important;
+    /* transform / transition은 JS에서 인라인으로 제어 (여기서는 지정하지 않음) */
+  }
+
+  .sheet-handle-bar {
+    width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: none; /* 드래그 중 스크롤/새로고침 제스처와 충돌 방지 */
+  }
+
+  .sheet-handle-bar::after {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background-color: #d0d5dd; 
+    border-radius: 2px;
+  }
+
+  .dropdown-row {
+    margin-top: 0 !important;
+    padding: 8px 0 !important;
+    gap: 12px !important;
+    display: flex !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .dropdown {
+    flex: 1 !important;
+    width: 50% !important;
+    height: 44px !important;
+    font-size: 15px !important;
+    line-height: 44px !important;
+    border-radius: 8px !important;
+    border: 1px solid #d0d7d2 !important;
+    background-color: #ffffff !important;
+    padding: 0 24px 0 12px !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    overflow: hidden !important;
+  }
+
+  .reuse-store-card-list {
+    display: flex !important;
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 10px 0 !important;
+  }
+}

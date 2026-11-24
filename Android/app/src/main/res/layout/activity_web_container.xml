@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!--  안드로이드에서 만든 공통 헤더를 상단에 고정 -->
+    <com.example.grunitystep.UI.components.HeaderMobile
+        android:id="@+id/headerMobile"
+        android:layout_width="match_parent"
+        android:layout_height="60dp" />
+
+    <!-- 웹뷰 영역 -->
+    <WebView
+        android:id="@+id/webViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

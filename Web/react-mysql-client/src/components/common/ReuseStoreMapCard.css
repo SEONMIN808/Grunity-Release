@@ -1,0 +1,77 @@
+/* 전체 카드 */
+.reuse-card {
+  width: 360px;
+  height: 330px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+/* 상단 */
+.reuse-card-header {
+  width: 360px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  box-sizing: border-box;
+}
+
+.reuse-card-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.reuse-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #30523a;
+}
+
+.reuse-card-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(48, 82, 58, 0.5);
+}
+
+.reuse-card-favorite {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* 하단 */
+.reuse-card-body {
+  width: 360px;
+  height: 276px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*프레임*/
+.reuse-card-image-placeholder {
+  width: 346px;
+  height: 260px;
+  background-color: #d9d9d9;
+
+  position: relative;   
+  overflow: hidden;     
+}
+
+/*이미지:*/
+.reuse-card-image {
+  position: absolute;   
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: fill;    
+}

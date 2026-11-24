@@ -1,0 +1,149 @@
+/* 1. 전체 레이아웃 */
+.calendar-wrapper { background-color: #EEFEF3; min-height: 100vh; display: flex; flex-direction: column; }
+.calendar-container { display: flex; flex: 1; border-top: 1.5px solid #30523A; }
+
+/* 2. 사이드바 및 미니 캘린더 */
+.calendar-sidebar {
+  width: 240px; min-width: 240px; border-right: 1.5px solid #30523A;
+  background-color: #EEFEF3; padding: 30px 15px; display: flex; flex-direction: column; align-items: center; gap: 15px;
+}
+.mini-calendar { width: 100%; background-color: #ffffff; padding: 15px 10px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); box-sizing: border-box; }
+.sidebar-month-title { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 15px; }
+.sidebar-month-title h2 { font-size: 1.2rem; margin: 0; color: #333; font-weight: 500; }
+.sidebar-month-title button { background: none; border: none; font-size: 1.1rem; color: #888; cursor: pointer; }
+.calendar-grid-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; font-size: 0.75rem; margin-bottom: 10px; color: #666; }
+.calendar-grid-content { display: grid; grid-template-columns: repeat(7, 1fr); }
+.day-cell { text-align: center; padding: 8px 0; font-size: 0.8rem; position: relative; min-height: 35px; color: #333; box-sizing: border-box; }
+
+.day-cell.highlight-week { border-top: 2px solid red !important; border-bottom: 2px solid red !important; }
+.day-cell.highlight-week:nth-child(7n+1) { border-left: 2px solid red !important; }
+.day-cell.highlight-week:nth-child(7n) { border-right: 2px solid red !important; }
+.day-cell.today { font-weight: bold; color: #30523A; }
+.disposal-dot { width: 4px; height: 4px; background-color: #30523A; border-radius: 50%; margin: 1px auto 0; }
+.add-schedule-btn { width: 100%; padding: 12px; background-color: #ffffff; color: #333; font-size: 0.85rem; border: none; border-radius: 4px; display: flex; justify-content: space-between; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+
+/* 3. 오른쪽 콘텐츠 (타임테이블) */
+.calendar-content { flex: 1; padding: 30px 20px 60px; background-color: #fff; display: flex; flex-direction: column; align-items: center; }
+.content-month-title {
+  width: 100%; max-width: 900px; text-align: center; padding-bottom: 15px; margin-bottom: 25px; border-bottom: 2px solid #30523A;
+}
+.content-month-title h3 { font-size: 1.6rem; color: #333; font-weight: bold; margin: 0; }
+
+.timetable-container {
+  display: flex; width: 100%; max-width: 900px; border: 1px solid #ddd;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); background-color: #fff;
+}
+
+.time-labels { width: 80px; min-width: 80px; border-right: 1px solid #ddd; background-color: #f8f8f8; }
+.time-label-header { height: 60px; display: flex; align-items: center; justify-content: center; background-color: #f0f0f0; font-weight: bold; font-size: 0.85rem; border-bottom: 1px solid #ddd; box-sizing: border-box; }
+.time-label-cell { height: 60px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #eee; font-size: 0.85rem; color: #555; font-family: monospace; box-sizing: border-box; }
+
+.weekly-detail-grid { display: flex; flex: 1; }
+.weekly-column { flex: 1; border-right: 1px solid #eee; position: relative; box-sizing: border-box; display: flex; flex-direction: column; }
+.weekly-column:last-child { border-right: none; }
+.column-header { height: 60px; display: flex; align-items: center; justify-content: center; background-color: #fafafa; font-weight: bold; font-size: 0.95rem; border-bottom: 1px solid #ddd; box-sizing: border-box; }
+
+.time-slot { height: 60px; border-bottom: 1px solid #eee; box-sizing: border-box; position: relative; display: flex; align-items: center; justify-content: center; }
+.time-slot:last-child { border-bottom: none; }
+
+/* 월, 수, 금 18:00 ~ 23:00 강조 영역 */
+.official-slot { background-color: #f0f7f2; }
+
+/* 오늘 요일 헤더 강조 */
+.active-day .column-header { background-color: #4F4302; color: #fff; }
+
+/* 사용자 일정 박스 기본 스타일 */
+.user-schedule-block {
+  width: 90%; height: 50px; background-color: #30523A; color: #fff; 
+  border-radius: 6px; display: flex; align-items: center; justify-content: center; 
+  font-size: 0.75rem; font-weight: 500; z-index: 10; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  cursor: pointer; transition: transform 0.1s;
+}
+.user-schedule-block:active { transform: scale(0.96); opacity: 0.9; }
+
+/* 4. 팝업(모달) 스타일 */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.schedule-detail-modal { background: #fff; width: 90%; max-width: 400px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); animation: modalFadeIn 0.3s ease; }
+@keyframes modalFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.modal-header { padding: 15px 20px; background: #30523A; color: white; display: flex; justify-content: space-between; align-items: center; }
+.modal-body { padding: 20px; color: #333; line-height: 1.6; }
+.memo-box { margin-top: 15px; padding: 12px; background: #f9f9f9; border-radius: 6px; border-left: 4px solid #30523A; }
+.modal-footer { padding: 15px 20px; border-top: 1px solid #eee; display: flex; gap: 10px; justify-content: flex-end; }
+.delete-btn { padding: 8px 15px; background: #ff4d4d; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.confirm-btn { padding: 8px 15px; background: #eee; color: #333; border: none; border-radius: 6px; cursor: pointer; }
+
+/* 5. 입력 폼 스타일 */
+.schedule-form-container { width: 100%; max-width: 600px; padding: 40px; background: #fff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); }
+.schedule-form { display: flex; flex-direction: column; gap: 20px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-weight: bold; color: #30523A; }
+.form-group input, .form-group select { padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+.form-row { display: flex; gap: 20px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.save-btn { padding: 12px 35px; background: #30523A; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+.cancel-btn { padding: 12px 25px; background: #f5f5f5; border: none; border-radius: 8px; cursor: pointer; }
+
+/* ==========================================================================
+   PC / 모바일 텍스트 분기 기본 설정 (PC 기준)
+   ========================================================================== */
+.mobile-text { display: none !important; }
+.pc-text { display: inline !important; }
+
+/* ==========================================================================
+   캘린더 모바일 반응형 처리 (768px 이하)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .calendar-container {
+    flex-direction: column !important;
+  }
+
+  .calendar-sidebar {
+    width: 100% !important;
+    min-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1.5px solid #30523A !important;
+    padding: 20px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .calendar-content {
+    padding: 20px 10px 40px !important;
+    overflow-x: auto !important; 
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .schedule-form-container {
+    padding: 20px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .form-row {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .time-label-header, .column-header {
+    height: 38px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .time-label-cell, .time-slot {
+    height: 38px !important;
+    font-size: 0.75rem !important;
+  }
+
+  .user-schedule-block {
+    height: 32px !important;
+    font-size: 0.65rem !important;
+    width: 95% !important;
+  }
+
+  .pc-text {
+    display: none !important;
+  }
+  
+  .mobile-text {
+    display: inline !important;
+  }
+}

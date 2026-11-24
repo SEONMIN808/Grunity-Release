@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:orientation="horizontal"
+    android:background="#FFFFFF"
+    android:gravity="center"
+    android:elevation="10dp">
+
+    <!-- grunity -->
+    <LinearLayout
+        android:id="@+id/navGrunity"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_navigation_grunity"
+            android:contentDescription="grunity" />
+
+    </LinearLayout>
+
+    <!-- recycle -->
+    <LinearLayout
+        android:id="@+id/navRecycle"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_navigation_recycle"
+            android:contentDescription="recycle" />
+
+    </LinearLayout>
+
+    <!-- reuse -->
+    <LinearLayout
+        android:id="@+id/navReuse"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_navigation_reuse"
+            android:contentDescription="reuse" />
+
+    </LinearLayout>
+
+    <!-- step -->
+    <LinearLayout
+        android:id="@+id/navStep"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_navigation_step"
+            android:contentDescription="step" />
+
+    </LinearLayout>
+
+    <!-- mypage -->
+    <LinearLayout
+        android:id="@+id/navMypage"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_navigation_mypage"
+            android:contentDescription="mypage" />
+
+    </LinearLayout>
+
+</LinearLayout>

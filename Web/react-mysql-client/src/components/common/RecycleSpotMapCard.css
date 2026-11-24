@@ -1,0 +1,59 @@
+.recycle-spot-card {
+  width: 360px;
+  border: 1px solid #000;
+  box-sizing: border-box;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 이미지 영역 */
+.card-image {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+}
+
+/* 지역명 */
+.card-region {
+  height: 50px;
+  border-bottom: 1px solid #000;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 정보 전체 */
+.card-info {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 행 */
+.info-row {
+  flex: 1;
+  display: flex;
+  border-top: 1px solid #000;
+}
+
+/* 라벨 */
+.info-label {
+  width: 105px;
+  border-right: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* 값 */
+.info-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  font-size: 16px;
+}

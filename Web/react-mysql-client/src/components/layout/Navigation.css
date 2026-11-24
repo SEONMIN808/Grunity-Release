@@ -1,0 +1,102 @@
+.nav {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 64px;
+  background-color: #EEFEF3;
+  overflow: hidden;
+}
+
+/* 양쪽 여백 */
+.nav-spacer {
+  flex: 1;
+  border: 1px solid #30523A;
+}
+
+.nav-spacer.left {
+  border-left: none;
+}
+
+.nav-spacer.right {
+  border-right: none;
+}
+
+/* 버튼 */
+.nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0 12px;
+
+  border: 1px solid #30523A;
+  background: transparent;
+
+  color: #30523A;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 500;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.nav-item.active {
+  background: #4F4302;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 태블릿 */
+@media (max-width:1024px){
+
+  .nav{
+    height:56px;
+  }
+
+  .nav-item{
+    font-size:14px;
+    padding:0 8px;
+  }
+
+}
+
+/* 모바일 */
+@media (max-width:768px){
+
+  .nav{
+    height:52px;
+  }
+
+  .nav-spacer{
+    display:none;
+  }
+
+  .nav-item{
+    flex:1;
+    font-size:12px;
+    padding:0 4px;
+  }
+
+}
+
+/* 작은 모바일 */
+@media (max-width:480px){
+
+  .nav{
+    height:48px;
+  }
+
+  .nav-item{
+    font-size:11px;
+    letter-spacing:-0.4px;
+  }
+
+}

@@ -1,0 +1,46 @@
+/* 페이지 전체 폭 제한 + 가운데 정렬 */
+.refund-page {
+  max-width: 520px;     
+  margin: 0 auto;       
+  padding: 24px 16px;
+}
+
+/* 보유 포인트 */
+.point-box {
+  margin: 16px 0;
+  font-size: 18px;
+}
+
+/* 입력창 */
+.refund-page input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+
+  font-size: 15px;
+
+  border: 1px solid #A2A697;
+  border-radius: 10px;
+
+  box-sizing: border-box;  
+}
+
+/* 버튼 */
+.refund-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+
+  font-size: 15px;
+
+  background: #30523A;
+  color: #EEFEF3;
+  border: none;
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.refund-btn:hover {
+  opacity: 0.9;
+}

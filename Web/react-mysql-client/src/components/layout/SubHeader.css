@@ -1,0 +1,42 @@
+.sub-header {
+  height: 50px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid #e5e5e5;
+  position: relative;
+}
+
+/* 좌측 */
+.sub-header-left {
+  width: 40px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.back-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* 중앙 */
+.sub-header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sub-header-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #30523A;
+}
+
+/* 우측 (균형용) */
+.sub-header-right {
+  width: 40px;
+}

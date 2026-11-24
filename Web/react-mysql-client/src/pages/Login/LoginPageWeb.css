@@ -1,0 +1,89 @@
+.login-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f9fbf9; 
+}
+
+/* 로그인 박스 */
+.login-box {
+  width: 400px; 
+  padding: 40px; 
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+/* 로고 및 슬로건 */
+.login-header {
+  margin-bottom: 30px;
+}
+
+.login-logo {
+  font-size: 32px;
+  color: #30523A;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.login-subtitle {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 입력창 */
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #30523A; 
+}
+
+/* 로그인 버튼 */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #30523A; 
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.login-btn:hover {
+  background-color: #27ae60;
+}
+
+.login-footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #888;
+}
+
+.login-footer span {
+  cursor: pointer;
+  margin: 0 10px;
+}
+
+.login-footer .divider {
+  color: #eee;
+  cursor: default;
+}

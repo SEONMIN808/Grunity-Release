@@ -1,0 +1,62 @@
+/* 전체 감싸는 영역 */
+.searchbox-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 0 0;
+}
+
+/* 검색창 */
+.searchbox {
+  width: 33%;
+  min-width: 260px;
+  max-width: 420px;
+
+  height: 44px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+
+  cursor: text;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .searchbox {
+    width: 80%;
+  }
+}
+
+/* 아이콘 */
+.search-icon,
+.cancel-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* 입력창 */
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+
+  font-size: 14px;
+  color: #000;
+  background: transparent;
+}
+
+/* placeholder 투명도 */
+.search-input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+/* 취소 아이콘 */
+.cancel-icon {
+  cursor: pointer;
+}

@@ -1,0 +1,188 @@
+.recycle-main-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 콘텐츠 전체 영역 */
+.recycle-content {
+  flex: 1;
+  display: flex;
+  height: calc(100vh - 120px);
+}
+
+/* 좌측 영역 */
+.recycle-left {
+  width: 400px;
+  background-color: #A2A697;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  overflow: hidden;
+  min-height: 800px;
+}
+
+/* 우측 지도 */
+.recycle-right {
+  min-height: 500px;
+  flex: 1;
+  height: 100%;
+}
+
+/* 드롭다운 가로 정렬 */
+.dropdown-row {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 12px 12px;
+}
+
+/* 드롭다운 스타일 */
+.dropdown {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* 카드 리스트 (스크롤 영역) */
+.RecycleSpotMapCard-list {
+  flex: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 16px;
+
+  padding-right: 16px; 
+}
+
+/* 스크롤 디자인 */
+.RecycleSpotMapCard-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.RecycleSpotMapCard-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.RecycleSpotMapCard-list::-webkit-scrollbar-thumb {
+  background: #6f7467;
+  border-radius: 10px;
+}
+
+.RecycleSpotMapCard-list::-webkit-scrollbar-thumb:hover {
+  background: #4f5348;
+}
+
+/* ==========================================================================
+   분리배출 지도 모바일 (바텀 시트 3단계 스타일 적용)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .recycle-content {
+    flex-direction: column !important;
+    height: calc(100vh - 60px) !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+  
+  .recycle-right {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: 1;
+  }
+  
+  .recycle-left {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    /* 90vh로 넉넉하게 주어 expanded 상태일 때 위쪽까지 올라올 공간 확보 */
+    height: 90vh !important;
+    max-height: calc(100% - 8px) !important;
+    min-height: auto !important;
+    background-color: #EEFEF3 !important; 
+    border-top-left-radius: 20px !important;
+    border-top-right-radius: 20px !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15) !important;
+    padding: 4px 16px 24px 16px !important;
+    box-sizing: border-box !important;
+    z-index: 10;
+    display: flex !important;
+    flex-direction: column !important;
+    /* transition은 JS 인라인 스타일로 제어하므로 CSS에서는 제거 */
+  }
+
+  .sheet-handle-bar {
+    width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: none; /* 드래그 중 스크롤/제스처 엉킴 방지 */
+  }
+
+  .sheet-handle-bar::after {
+    content: '';
+    width: 40px;
+    height: 4px;
+    background-color: #d0d5dd; 
+    border-radius: 2px;
+  }
+
+  .dropdown-row {
+    margin-top: 0 !important;
+    padding: 8px 0 !important;
+    gap: 12px !important;
+    display: flex !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .dropdown {
+    flex: 1 !important;
+    width: 50% !important;
+    height: 44px !important;
+    font-size: 15px !important;
+    line-height: 44px !important;
+    border-radius: 8px !important;
+    border: 1px solid #d0d7d2 !important;
+    background-color: #ffffff !important;
+    padding: 0 24px 0 12px !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    overflow: hidden !important;
+  }
+
+  .RecycleSpotMapCard-list {
+    display: flex !important;
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 10px 0 !important;
+    min-height: 0 !important;
+
+    /* 스크롤바 숨기기 */
+    scrollbar-width: none; /* 파이어폭스 */
+    &::-webkit-scrollbar {
+      display: none; /* 크롬, 사파리, 엣지 */
+    }
+  }
+}

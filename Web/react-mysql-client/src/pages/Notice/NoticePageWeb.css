@@ -1,0 +1,196 @@
+.notice-page {
+  background-color: #EEFEF3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-main-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+/* ===== 상단 ===== */
+
+.notice-page-header {
+  margin-bottom: 40px;
+  text-align: left;
+}
+
+.notice-title {
+  font-size: clamp(24px, 3vw, 28px);
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.notice-subtitle {
+  font-size: clamp(14px, 2vw, 16px);
+  color: #668a6d;
+}
+
+/* 리스트 */
+
+.notice-list-area {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #d0e8d5;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,.03);
+  box-sizing: border-box;
+}
+
+.notice-card {
+  border-bottom: 1px solid #eee;
+}
+
+.notice-card:last-child {
+  border-bottom: none;
+}
+
+.notice-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 24px 20px;
+
+  cursor: pointer;
+  background: #fff;
+  transition: .2s;
+}
+
+.notice-card-header:hover {
+  background: #f9fdfa;
+}
+
+/* 왼쪽 */
+
+.notice-summary {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notice-badge {
+  flex-shrink: 0;
+
+  background: #e8f5e9;
+  color: #2e7d32;
+
+  padding: 4px 10px;
+  border-radius: 4px;
+
+  font-size: clamp(11px, 1.5vw, 13px);
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.notice-subject {
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 600;
+  color: #222;
+
+  word-break: keep-all;
+}
+
+.notice-date {
+  flex-shrink: 0;
+
+  font-size: clamp(12px, 1.8vw, 15px);
+  color: #777;
+
+  white-space: nowrap;
+}
+
+.notice-toggle-icon {
+  flex-shrink: 0;
+
+  font-size: clamp(16px, 2vw, 20px);
+  color: #666;
+}
+
+/* 내용 */
+
+.notice-card-content {
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+  padding: 40px 25px;
+}
+
+.content-inner {
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.8;
+  color: #444;
+}
+
+.content-footer {
+  margin-top: 30px;
+  font-weight: 500;
+}
+
+/* Tablet */
+
+@media (max-width:768px){
+
+  .notice-main-container{
+    padding:32px 16px;
+  }
+
+  .notice-card-header{
+    padding:18px 14px;
+    gap:10px;
+  }
+
+  .notice-summary{
+    gap:10px;
+  }
+
+  .notice-card-content{
+    padding:24px 18px;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width:480px){
+
+  .notice-main-container{
+    padding:24px 12px;
+  }
+
+  .notice-card-header{
+    padding:16px 12px;
+    gap:8px;
+  }
+
+  .notice-summary{
+    gap:8px;
+  }
+
+  .notice-badge{
+    padding:3px 8px;
+  }
+
+  .notice-card-content{
+    padding:18px 14px;
+  }
+
+}

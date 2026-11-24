@@ -1,0 +1,52 @@
+.nav {
+  height: 64px;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* 양쪽 여백 */
+.nav-spacer {
+  flex: 1;
+  border: 1px solid #30523A;
+}
+
+.nav-spacer.left {
+  border-left: none;
+}
+
+.nav-spacer.right {
+  border-right: none;
+}
+
+/* 네비게이션 버튼 */
+.nav-item {
+  flex: 1;
+  min-width: 160px;
+  max-width: 205px;
+
+  border: 1px solid #30523A;
+  background: transparent;
+
+  color: #30523A;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 선택된 상태 */
+.nav-item.active {
+  background-color: #4F4302;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* 모바일 대응 */
+@media (max-width: 900px) {
+  .nav-item {
+    min-width: 120px;
+    font-size: 13px;
+  }
+}

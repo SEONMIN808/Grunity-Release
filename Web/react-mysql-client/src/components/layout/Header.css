@@ -1,0 +1,56 @@
+.header {
+  height: 50px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  background-color: #ffffff;
+}
+
+/* 왼쪽 */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 32px;
+  cursor: pointer;
+}
+
+/* 기본(웹): 롱 로고 노출, 숏 로고 숨김 */
+.logo-long {
+  display: block;
+}
+.logo-short {
+  display: none;
+}
+
+/* 오른쪽 */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.notification-icon {
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+.header-text {
+  color: #30523A;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 📱 모바일 반응형 처리 (화면 너비 1024px 이하) */
+@media (max-width: 1024px) {
+  .logo-long {
+    display: none; /* 롱 로고 숨김 */
+  }
+  .logo-short {
+    display: block; /* 숏 로고 노출 */
+  }
+}

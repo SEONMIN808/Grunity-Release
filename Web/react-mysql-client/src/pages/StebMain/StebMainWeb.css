@@ -1,0 +1,39 @@
+.step-main-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Header + Navigation 아래 영역 */
+.step-content {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #EEFEF3;
+}
+
+/* 좌측 상단 텍스트 */
+.step-title {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  font-size: 40px;
+  font-weight: bold;
+  color: #30523A;
+}
+
+/* 중앙 회색 박스 */
+.mobile-only-box {
+  width: 800px;
+  height: 80px; 
+  background-color: #E6E6E6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: #30523A;
+  border-radius: 8px;
+}

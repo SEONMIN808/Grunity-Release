@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 빈 영역 -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="12dp" />
+            <solid android:color="#FFFFFF" />
+            <stroke
+                android:width="2dp"
+                android:color="#30523A" />
+        </shape>
+    </item>
+
+    <!-- 채워진 영역 -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="12dp" />
+                <solid android:color="#6B8E23" />
+                <stroke
+                    android:width="2dp"
+                    android:color="#30523A" />
+            </shape>
+        </clip>
+    </item>
+
+</layer-list>

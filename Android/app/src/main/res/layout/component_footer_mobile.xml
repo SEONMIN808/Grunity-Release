@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#A2A697">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/txtFooterLinks"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Grunity | 분리배출 가이드라인 | 다회용기 환영 가게 | 만보기 | 리워드 정책 | 기능 소개 | 고객센터"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:lineSpacingExtra="2dp" />
+
+            <TextView
+                android:id="@+id/txtFooterSlogan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="한 그루의 나무에서 시작되는 변화, Grunity"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/txtFooterSns"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="SNS: Instagram | YouTube"
+                android:textSize="12sp"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/txtFooterDownload"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="앱 다운로드: App Store | Google Play"
+                android:textSize="12sp"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/txtFooterCopy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="© 2025 Grunity. All rights reserved."
+                android:textSize="11sp"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/txtFooterPolicy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="개인정보 처리방침 | 이용약관 | 위치 기반 서비스 약관"
+                android:textSize="11sp"
+                android:textColor="#000000" />
+
+            <TextView
+                android:id="@+id/txtFooterInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="본 서비스는 공공데이터포털, Naver Maps API, Google Health Connect API를 기반으로 제공됩니다."
+                android:textSize="10sp"
+                android:textColor="#000000"
+                android:alpha="0.9"
+                android:lineSpacingExtra="2dp" />
+
+            <TextView
+                android:id="@+id/txtFooterBusiness"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="사업자등록번호: 000-00-00000 | 공동대표: 이선민, 채윤"
+                android:textSize="10sp"
+                android:textColor="#000000"
+                android:alpha="0.9" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

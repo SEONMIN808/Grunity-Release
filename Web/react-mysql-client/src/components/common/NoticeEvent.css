@@ -1,0 +1,49 @@
+.notice-event {
+  display: flex;
+  width: 100%;
+  height: 64px; /* 네비게이션 바와 동일 */
+}
+
+/* 공통 버튼 */
+.notice-event-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: 1px solid #30523A;
+  background: transparent;
+
+  color: #30523A;
+  font-size: 20px;        /* ⬆ 글씨 키움 */
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* 가운데 선 겹침 방지 */
+.notice-event-item:first-child {
+  border-right: none;
+}
+
+/* 아이콘 */
+.notice-event-item img {
+  width: 26px;
+  height: 26px;
+}
+
+/* 선택된 상태 */
+.notice-event-item.active {
+  background-color: #30523A;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* 모바일 대응 */
+@media (max-width: 900px) {
+  .notice-event-item {
+    font-size: 13px;
+  }
+}

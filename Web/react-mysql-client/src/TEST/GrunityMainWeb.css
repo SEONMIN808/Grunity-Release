@@ -1,0 +1,37 @@
+/* 전체 페이지 */
+.grunity-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #EEFEF3;
+}
+
+/* 메인 콘텐츠 영역 */
+.grunity-content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* 카드 리스트 레이아웃 */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+
+
+/* 반응형 */
+@media (max-width: 1024px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+}
